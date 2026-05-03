@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiva Chak | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+          },
+          boxShadow: {
+            glow: "0 0 0 1px rgba(34,211,238,.2), 0 12px 40px rgba(2,132,199,.25)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px) scale(0.98);
+      filter: blur(6px);
+      transition: all 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, filter;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      [data-reveal] {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    .skill-card {
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.62);
+      transition:
+        transform 280ms ease,
+        border-color 280ms ease,
+        box-shadow 280ms ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(96, 165, 250, 0.8);
+      box-shadow: 0 14px 34px rgba(59, 130, 246, 0.18);
+    }
+
+    .skill-chip {
+      border: 1px solid rgba(203, 213, 225, 0.15);
+      background: rgba(15, 23, 42, 0.86);
+      transition:
+        transform 240ms ease,
+        box-shadow 240ms ease,
+        border-color 240ms ease,
+        color 240ms ease;
+      animation: chipFloat 3.8s ease-in-out infinite;
+      animation-delay: var(--chip-delay, 0ms);
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(125, 211, 252, 0.7);
+      box-shadow: 0 10px 22px rgba(56, 189, 248, 0.25);
+      color: #cffafe;
+    }
+
+    .flip-wrap {
+      perspective: 1100px;
+    }
+
+    .flip-card {
+      transform-style: preserve-3d;
+      transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .flip-wrap:hover .flip-card {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    .nav-logo-animated {
+      animation: navLogoFloat 3.2s ease-in-out infinite;
+    }
+
+    .nav-name-animated {
+      animation: navNameGlow 2.8s ease-in-out infinite;
+    }
+
+    .hero-loop-line {
+      animation: heroLinePulse 2.4s ease-in-out infinite;
+    }
+
+    .hero-type-line {
+      min-height: 1.15em;
+      display: block;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      margin-left: 3px;
+      color: #67e8f9;
+      animation: blinkCursor 900ms steps(1) infinite;
+    }
+
+    @keyframes navLogoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        box-shadow: 0 0 0 rgba(250, 204, 21, 0);
+      }
+
+      50% {
+        transform: translateY(-2px);
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.3);
+      }
+    }
+
+    @keyframes navNameGlow {
+
+      0%,
+      100% {
+        text-shadow: 0 0 0 rgba(250, 204, 21, 0);
+      }
+
+      50% {
+        text-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+      }
+    }
+
+    @keyframes heroLinePulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: translateY(6px);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes blinkCursor {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .logo-orbit {
+      animation: logoFloat 4s ease-in-out infinite;
+    }
+
+    .logo-ring {
+      animation: logoSpin 14s linear infinite;
+    }
+
+    @keyframes logoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes logoSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes chipFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-400/25">
+  <div id="bgGlowLayer" class="pointer-events-none fixed inset-0 -z-10">
+    <div class="bg-glow absolute -left-20 top-0 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
+    <div class="bg-glow absolute right-0 top-44 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+    <div class="bg-glow absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl"></div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#home" id="navLogoLink" class="flex items-center gap-3">
+        <img src="./assets/logo.png" alt="Shiva Chak logo"
+          class="nav-logo-animated h-9 w-9 rounded-lg border border-yellow-300/40 object-cover" />
+        <span class="nav-name-animated text-lg font-extrabold tracking-tight text-yellow-300 md:text-xl">
+          Shiva Chak
+        </span>
+      </a>
+      <ul class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+        <li><a href="#about" class="transition hover:text-cyan-400">About</a></li>
+        <li><a href="#skills" class="transition hover:text-cyan-400">Skills</a></li>
+        <li><a href="#achievements" class="transition hover:text-cyan-400">Achievements</a></li>
+        <li><a href="#education" class="transition hover:text-cyan-400">Journey</a></li>
+        <li><a href="#projects" class="transition hover:text-cyan-400">Projects</a></li>
+        <li><a href="#contact" class="transition hover:text-cyan-400">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home" class="mx-auto max-w-6xl px-6">
+    <section id="heroTypingSection" class="py-20 md:py-28">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p
+            class="mb-5 inline-flex rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-1 text-sm font-semibold text-cyan-300">
+            Available for opportunities in tech and digital media
+          </p>
+          <h1 class="mb-6 text-4xl font-extrabold leading-tight md:text-6xl">
+            <span id="heroTypedLine1" class="hero-type-line text-white"></span>
+            <span>
+              <span id="heroTypedLine2Prefix" class="text-white"></span>
+              <span id="heroTypedHighlight"
+                class="bg-gradient-to-r from-cyan-300 to-sky-500 bg-clip-text text-transparent"></span>
+            </span>
+            <span class="type-cursor">|</span>
+          </h1>
+          <p class="mb-8 max-w-xl text-lg leading-relaxed text-slate-300">
+            BCA graduate passionate about technology, digital creativity, and innovation.
+            I build modern web solutions and high-impact digital experiences powered by
+            creativity, AI tools, and practical problem solving.
+          </p>
+          <div class="flex flex-wrap gap-4 text-sm font-semibold">
+            <a href="#projects" class="rounded-xl bg-cyan-400 px-6 py-3 text-slate-950 transition hover:bg-cyan-300">
+              View Projects
+            </a>
+            <a href="#contact"
+              class="rounded-xl border border-cyan-400/50 px-6 py-3 text-cyan-300 transition hover:bg-cyan-400/10">
+              Contact Me
+            </a>
+          </div>
+        </div>
+        <div class="space-y-4 rounded-3xl border border-white/10 bg-slate-900/70 p-7 shadow-glow backdrop-blur">
+          <h2 class="text-2xl font-bold">Quick Profile</h2>
+          <ul class="space-y-4 text-slate-300">
+            <li class="flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="text-slate-400">Role</span>
+              <span class="font-medium text-cyan-300">BCA Graduate • Developer • Creator</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="text-slate-400">Location</span>
+              <span class="font-medium">Kanpur City, India</span>
+            </li>
+            <li class="flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="text-slate-400">Email</span>
+              <span class="font-medium">shivachak2005@gmail.com</span>
+            </li>
+            <li class="flex items-center justify-between">
+              <span class="text-slate-400">Focus</span>
+              <span class="font-medium">AI + Content + Web Projects</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="border-t border-white/10 py-16">
+      <h2 class="mb-6 text-3xl font-bold md:text-4xl">About Me</h2>
+      <div class="grid items-start gap-8 lg:grid-cols-[1fr,300px]">
+        <div class="max-w-5xl space-y-4 leading-relaxed text-slate-300 md:text-lg">
+          <p>
+            I am a BCA graduate passionate about technology, digital creativity, and innovation.
+            Beyond academics, I have built practical experience as a content creator through my
+            YouTube channel, <span class="font-semibold text-cyan-300">Lands of Limite</span>,
+            where I focus on AI-powered editing, digital aesthetics, and creative storytelling.
+          </p>
+          <p>
+            Through my journey as a creator, I have developed strong skills in content strategy,
+            audience engagement, social media growth, and understanding digital trends. I enjoy
+            exploring how emerging technologies and AI tools can enhance creativity and improve
+            digital experiences.
+          </p>
+          <p>
+            I also enjoy building frontend and backend projects with AI-assisted workflows, which
+            helps me create efficient, practical, and innovative solutions. I am a quick learner
+            with a creative mindset, always eager to adapt to new technologies and work on
+            impactful ideas.
+          </p>
+          <p>
+            Alongside my development journey, I am an experienced content creator recognized with
+            YouTube Silver and Gold Play Buttons, with strong expertise in audience behavior,
+            storytelling, and digital growth strategy.
+          </p>
+        </div>
+        <div class="flip-wrap mx-auto w-full max-w-sm">
+          <div class="flip-card relative aspect-[3/4]">
+            <div class="flip-face absolute inset-0">
+              <img src="./assets/profile.png" alt="Shiva Chak portrait"
+                class="h-full w-full rounded-3xl border border-cyan-300/30 object-cover shadow-lg shadow-cyan-500/20" />
+            </div>
+            <div
+              class="flip-face flip-back absolute inset-0 rounded-3xl border border-cyan-300/30 bg-slate-900/90 p-6 shadow-lg shadow-cyan-500/20">
+              <div class="flex h-full flex-col items-center justify-center text-center">
+                <p class="text-xl font-bold text-cyan-300">Shiva Chak</p>
+                <p class="mt-2 text-sm text-slate-300">BCA Graduate • Developer • Creator</p>
+                <p class="mt-4 text-sm text-slate-400">
+                  Passionate about AI-powered creativity, audience growth, and building practical
+                  digital products.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="border-t border-white/10 py-16">
+      <h2 class="text-center text-3xl font-bold md:text-4xl">Skills & Technologies</h2>
+      <p class="mt-3 text-center text-slate-400">Technologies I work with</p>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <article class="skill-card rounded-3xl p-6 backdrop-blur">
+          <h3 class="mb-6 text-2xl font-bold">Languages</h3>
+          <div class="flex flex-wrap gap-3 text-sm font-medium text-slate-200">
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 0ms">C</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 120ms">C++</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 220ms">Java</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 300ms">Python</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 420ms">JavaScript</span>
+          </div>
+        </article>
+
+        <article class="skill-card rounded-3xl p-6 backdrop-blur">
+          <h3 class="mb-6 text-2xl font-bold">Web Technologies</h3>
+          <div class="flex flex-wrap gap-3 text-sm font-medium text-slate-200">
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 60ms">HTML</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 150ms">CSS</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 240ms">React</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 330ms">Node.js</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 430ms">Express.js</span>
+          </div>
+        </article>
+
+        <article class="skill-card rounded-3xl p-6 backdrop-blur">
+          <h3 class="mb-6 text-2xl font-bold">Database</h3>
+          <div class="flex flex-wrap gap-3 text-sm font-medium text-slate-200">
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 90ms">MySQL</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 200ms">MongoDB</span>
+          </div>
+        </article>
+
+        <article class="skill-card rounded-3xl p-6 backdrop-blur md:col-span-2 lg:col-span-2">
+          <h3 class="mb-6 text-2xl font-bold">Tools</h3>
+          <div class="flex flex-wrap gap-3 text-sm font-medium text-slate-200">
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 0ms">Git</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 130ms">GitHub</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 220ms">VS Code</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 300ms">Cursor</span>
+          </div>
+        </article>
+
+        <article class="skill-card rounded-3xl p-6 backdrop-blur md:col-span-2 lg:col-span-1">
+          <h3 class="mb-6 text-2xl font-bold">Content Creation & Digital Media</h3>
+          <div class="flex flex-wrap gap-3 text-sm font-medium text-slate-200">
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 80ms">Video Editing</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 160ms">Audience Engagement</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 240ms">Content Strategy</span>
+            <span class="skill-chip rounded-full px-4 py-2" style="--chip-delay: 320ms">YouTube Growth
+              Optimization</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements" class="border-t border-white/10 py-16">
+      <h2 class="mb-8 text-3xl font-bold md:text-4xl">Achievements</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="flip-wrap h-[360px]">
+          <div class="flip-card relative h-full">
+            <div
+              class="flip-face absolute inset-0 overflow-hidden rounded-2xl border border-yellow-300/30 bg-slate-900/70 p-5 backdrop-blur">
+              <img src="./assets/silver-play-button.png" alt="YouTube Silver Play Button"
+                class="mb-4 h-52 w-full rounded-xl object-cover" />
+              <p class="text-lg font-semibold text-yellow-300">YouTube Silver Play Button</p>
+              <p class="mt-2 text-slate-300">Awarded for crossing 100K+ subscribers.</p>
+            </div>
+            <div
+              class="flip-face flip-back absolute inset-0 rounded-2xl border border-yellow-300/30 bg-slate-900/95 p-6 backdrop-blur">
+              <div class="flex h-full flex-col items-center justify-center text-center">
+                <p class="text-3xl">🥈</p>
+                <p class="mt-3 text-xl font-bold text-yellow-300">100K+ Milestone</p>
+                <p class="mt-2 text-slate-300">Lands of Limite reached Silver Play Button level.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="flip-wrap h-[360px]">
+          <div class="flip-card relative h-full">
+            <div
+              class="flip-face absolute inset-0 overflow-hidden rounded-2xl border border-amber-300/30 bg-slate-900/70 p-5 backdrop-blur">
+              <img src="./assets/gold-play-button.png" alt="YouTube Gold Play Button"
+                class="mb-4 h-52 w-full rounded-xl object-cover" />
+              <p class="text-lg font-semibold text-amber-300">YouTube Gold Play Button</p>
+              <p class="mt-2 text-slate-300">Awarded for crossing 1M+ subscribers.</p>
+            </div>
+            <div
+              class="flip-face flip-back absolute inset-0 rounded-2xl border border-amber-300/30 bg-slate-900/95 p-6 backdrop-blur">
+              <div class="flex h-full flex-col items-center justify-center text-center">
+                <p class="text-3xl">🥇</p>
+                <p class="mt-3 text-xl font-bold text-amber-300">1M+ Milestone</p>
+                <p class="mt-2 text-slate-300">Lands of Limite reached Gold Play Button level.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-white/10 bg-slate-900/70 p-5 backdrop-blur">
+          <p class="text-lg font-semibold text-cyan-300">Digital Channel Growth</p>
+          <p class="mt-2 text-slate-300">Built and managed high-growth digital content channels.</p>
+        </article>
+        <article class="rounded-2xl border border-white/10 bg-slate-900/70 p-5 backdrop-blur">
+          <p class="text-lg font-semibold text-cyan-300">Storytelling & Strategy</p>
+          <p class="mt-2 text-slate-300">Expertise in audience engagement, storytelling, and content strategy.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="border-t border-white/10 py-16">
+      <h2 class="mb-8 text-3xl font-bold md:text-4xl">Education & Learning Journey</h2>
+      <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 backdrop-blur md:p-8">
+        <div
+          class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-2xl shadow-glow">
+          <span>🎓</span>
+        </div>
+
+        <p class="mb-3 inline-flex rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
+          BCA
+        </p>
+        <h3 class="text-2xl font-extrabold md:text-4xl">Bachelor of Computer Applications</h3>
+        <p class="mt-4 text-lg font-semibold text-cyan-300">Dr Virendra Swarup College Of Management Studies</p>
+
+        <div class="mt-5 flex flex-wrap gap-3 text-sm">
+          <span class="rounded-full border border-white/15 bg-slate-800/70 px-4 py-2 font-medium text-slate-200">
+            2023 - 2026
+          </span>
+          <span class="rounded-full bg-emerald-500 px-4 py-2 font-semibold text-white shadow-lg shadow-emerald-500/30">
+            Graduated
+          </span>
+        </div>
+
+        <p class="mt-6 max-w-4xl text-slate-300">
+          Completed BCA with focus on software development, data structures, and web technologies,
+          while building practical projects in software and digital media.
+        </p>
+
+        <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            class="rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-center transition hover:-translate-y-1 hover:border-cyan-400/60">
+            <p class="text-2xl">📚</p>
+            <p class="mt-2 font-medium">Core Subjects</p>
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-center transition hover:-translate-y-1 hover:border-cyan-400/60">
+            <p class="text-2xl">💻</p>
+            <p class="mt-2 font-medium">Programming</p>
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-center transition hover:-translate-y-1 hover:border-cyan-400/60">
+            <p class="text-2xl">🗄️</p>
+            <p class="mt-2 font-medium">Database</p>
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-slate-950/70 p-4 text-center transition hover:-translate-y-1 hover:border-cyan-400/60">
+            <p class="text-2xl">🌐</p>
+            <p class="mt-2 font-medium">Web Dev</p>
+          </div>
+        </div>
+
+        <div class="mt-7 rounded-2xl border border-white/10 bg-slate-950/70 p-5">
+          <div class="mb-2 flex items-center justify-between text-sm">
+            <span class="font-semibold text-slate-200">Academic Progress</span>
+            <span class="font-bold text-indigo-300">75%</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-slate-800">
+            <div class="h-2.5 w-3/4 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="border-t border-white/10 py-16">
+      <h2 class="mb-8 text-3xl font-bold md:text-4xl">Featured Projects</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-glow">
+          <div class="relative overflow-hidden group/img">
+            <img src="./assets/personal-ai-assistant.png" alt="Personal AI Assistant project preview"
+              class="h-52 w-full object-cover transition-transform duration-500 group-hover/img:scale-110" loading="lazy" />
+            <div class="absolute inset-0 flex items-center justify-center gap-4 bg-slate-950/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/img:opacity-100">
+              <a href="#" aria-label="GitHub Repository" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+              </a>
+              <a href="#" aria-label="Live Demo" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </a>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="mb-3 text-xl font-bold text-slate-100">Personal AI Assistant</h3>
+            <p class="mb-6 text-sm leading-relaxed text-slate-300">
+              Developed an AI-based assistant capable of answering user queries and performing basic automated tasks.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-2">
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">Python</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">HTML</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">CSS</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">JavaScript</span>
+            </div>
+          </div>
+        </article>
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-glow">
+          <div class="relative overflow-hidden group/img">
+            <img src="./assets/student-management.png" alt="Student Management Dashboard project preview"
+              class="h-52 w-full object-cover transition-transform duration-500 group-hover/img:scale-110" loading="lazy" />
+            <div class="absolute inset-0 flex items-center justify-center gap-4 bg-slate-950/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/img:opacity-100">
+              <a href="#" aria-label="GitHub Repository" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+              </a>
+              <a href="#" aria-label="Live Demo" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </a>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="mb-3 text-xl font-bold text-slate-100">Student Management Dashboard</h3>
+            <p class="mb-6 text-sm leading-relaxed text-slate-300">
+              Created a dashboard system to manage student records, attendance, and academic information efficiently.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-2">
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">Java</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">MySQL</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">HTML</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">CSS</span>
+            </div>
+          </div>
+        </article>
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-glow">
+          <div class="relative overflow-hidden group/img">
+            <img src="./assets/resume-builder.png" alt="Resume Builder project preview"
+              class="h-52 w-full object-cover transition-transform duration-500 group-hover/img:scale-110" loading="lazy" />
+            <div class="absolute inset-0 flex items-center justify-center gap-4 bg-slate-950/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/img:opacity-100">
+              <a href="#" aria-label="GitHub Repository" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+              </a>
+              <a href="#" aria-label="Live Demo" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </a>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="mb-3 text-xl font-bold text-slate-100">Resume Builder</h3>
+            <p class="mb-6 text-sm leading-relaxed text-slate-300">
+              Designed a responsive website that helps users create professional resumes using customizable templates.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-2">
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">HTML</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">CSS</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">JavaScript</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">Bootstrap</span>
+            </div>
+          </div>
+        </article>
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-cyan-400/60 hover:shadow-glow">
+          <div class="relative overflow-hidden group/img">
+            <img src="./assets/speech-to-text.png" alt="Speech to Text Converter project preview"
+              class="h-52 w-full object-cover transition-transform duration-500 group-hover/img:scale-110" loading="lazy" />
+            <div class="absolute inset-0 flex items-center justify-center gap-4 bg-slate-950/70 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover/img:opacity-100">
+              <a href="#" aria-label="GitHub Repository" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
+              </a>
+              <a href="#" aria-label="Live Demo" class="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-slate-950 shadow-glow transition hover:scale-110">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </a>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="mb-3 text-xl font-bold text-slate-100">Speech to Text Converter</h3>
+            <p class="mb-6 text-sm leading-relaxed text-slate-300">
+              Built an application that converts spoken language into text using voice recognition technology.
+            </p>
+            <div class="mt-auto flex flex-wrap gap-2">
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">Python</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">Speech API</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">HTML</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">CSS</span>
+              <span class="rounded-full border border-cyan-400/20 bg-cyan-950/40 px-3 py-1.5 text-xs font-semibold text-cyan-300">JavaScript</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="border-t border-white/10 py-16">
+      <h2 class="mb-8 text-3xl font-bold md:text-4xl">Contact</h2>
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 backdrop-blur">
+          <h3 class="mb-5 text-xl font-semibold">Let's work together</h3>
+          <div class="space-y-4 text-slate-300">
+            <p>
+              <span class="text-cyan-300">Email:</span> 
+              <a href="mailto:shivachak2005@gmail.com" class="hover:text-cyan-400 transition">shivachak2005@gmail.com</a>
+            </p>
+            <p>
+              <span class="text-cyan-300">Location:</span> Kanpur City, India
+            </p>
+            <p>
+              <span class="text-cyan-300">LinkedIn:</span> 
+              <a href="https://www.linkedin.com/in/shiva-chak-396b95405" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition break-all">https://www.linkedin.com/in/shiva-chak-396b95405</a>
+            </p>
+            <p>
+              <span class="text-cyan-300">GitHub:</span> 
+              <a href="https://github.com/shivachak2005" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition break-all">https://github.com/shivachak2005</a>
+            </p>
+          </div>
+        </div>
+
+        <form id="contactForm" class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 space-y-4 backdrop-blur">
+          <div>
+            <label for="name" class="block mb-2 text-sm font-medium">Name</label>
+            <input type="text" id="name" name="name" required
+              class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 outline-none transition focus:border-cyan-400" />
+          </div>
+
+          <div>
+            <label for="email" class="block mb-2 text-sm font-medium">Email</label>
+            <input type="email" id="email" name="email" required
+              class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 outline-none transition focus:border-cyan-400" />
+          </div>
+
+          <div>
+            <label for="message" class="block mb-2 text-sm font-medium">Message</label>
+            <textarea id="message" name="message" rows="5" required
+              class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-4 py-2.5 outline-none transition focus:border-cyan-400"></textarea>
+          </div>
+
+          <button id="submitBtn" type="submit"
+            class="w-full rounded-xl bg-cyan-400 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60">
+            Send Message
+          </button>
+
+          <p id="formStatus" class="text-sm text-slate-300"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-10 border-t border-white/10">
+    <div class="mx-auto max-w-6xl px-6 py-6 text-sm text-slate-400">
+      <p>© <span id="year"></span> Shiva Chak. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollToTopBtn" aria-label="Scroll to top" class="fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-500 text-white shadow-lg transition-all duration-300 opacity-0 pointer-events-none translate-y-4 hover:bg-indigo-400 hover:-translate-y-1 hover:shadow-glow">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
